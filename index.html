@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train Ticket Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🚆 Train Ticket Booking System</h1>
+  </header>
+
+  <section class="booking-section">
+    <h2>Book Your Train Ticket</h2>
+    <div class="form-container">
+      <label>From:</label>
+      <input type="text" id="from" placeholder="Enter departure city">
+
+      <label>To:</label>
+      <input type="text" id="to" placeholder="Enter destination city">
+
+      <label>Date of Journey:</label>
+      <input type="date" id="journeyDate">
+
+      <button onclick="searchTrains()">Search Trains</button>
+    </div>
+  </section>
+
+  <section id="trainList" class="train-list"></section>
+
+  <section id="bookingDetails" class="booking-details"></section>
+
+  <footer>
+    <p>© 2025 Train Booking Portal | All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f4f7fb;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #0078d7;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.booking-section {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.form-container {
+  display: inline-block;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.form-container input, .form-container button {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.form-container button {
+  background: #0078d7;
+  color: white;
+  cursor: pointer;
+}
+
+.form-container button:hover {
+  background: #005a9e;
+}
+
+.train-list, .booking-details {
+  width: 80%;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.train-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  padding: 15px;
+  margin: 10px auto;
+  max-width: 500px;
+}
+
+.train-card button {
+  margin-top: 10px;
+  background: #28a745;
+  color: white;
+}
+
+.train-card button:hover {
+  background: #1e7e34;
+}
+
+footer {
+  background: #0078d7;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 50px;
+}
