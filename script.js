@@ -1,10 +1,3 @@
-const trains = [
-  { id: 1, name: "Rajdhani Express", from: "Delhi", to: "Mumbai", time: "06:00 AM", fare: 1200 },
-  { id: 2, name: "Shatabdi Express", from: "Delhi", to: "Chandigarh", time: "07:30 AM", fare: 800 },
-  { id: 3, name: "Duronto Express", from: "Hyderabad", to: "Kolkata", time: "08:45 AM", fare: 1500 },
-  { id: 4, name: "Chennai Express", from: "Chennai", to: "Bangalore", time: "09:15 AM", fare: 900 }
-];
-
 function searchTrains() {
   const from = document.getElementById('from').value.trim();
   const to = document.getElementById('to').value.trim();
@@ -20,9 +13,17 @@ function searchTrains() {
     return;
   }
 
+  if (from.toLowerCase() === to.toLowerCase()) {
+    alert("From and To cannot be the same!");
+    return;
+  }
+
   const availableTrains = trains.filter(t => 
-    t.from.toLowerCase() === from.toLowerCase() &&
-    t.to.toLowerCase() === to.toLowerCase()
+    (t.from.toLowerCase() === from.toLowerCase() &&
+     t.to.toLowerCase() === to.toLowerCase()) ||
+
+    (t.from.toLowerCase() === to.toLowerCase() &&
+     t.to.toLowerCase() === from.toLowerCase()) // reverse route
   );
 
   if (availableTrains.length === 0) {
@@ -31,39 +32,25 @@ function searchTrains() {
   }
 
   trainList.innerHTML = `<h2>Available Trains:</h2>`;
+
   availableTrains.forEach(train => {
+    const isReverse =
+      train.from.toLowerCase() === to.toLowerCase() &&
+      train.to.toLowerCase() === from.toLowerCase();
+
     const div = document.createElement("div");
     div.classList.add("train-card");
+
     div.innerHTML = `
       <h3>${train.name}</h3>
+      <p><b>Route:</b> ${from} → ${to}</p>
       <p><b>Time:</b> ${train.time}</p>
       <p><b>Fare:</b> ₹${train.fare}</p>
-      <button onclick="bookTicket('${train.name}', '${from}', '${to}', '${date}', ${train.fare})">Book Ticket</button>
+      <button onclick="bookTicket('${train.name}', '${from}', '${to}', '${date}', ${train.fare})">
+        Book Ticket
+      </button>
     `;
+
     trainList.appendChild(div);
   });
-}
-
-function bookTicket(trainName, from, to, date, fare) {
-  const bookingDetails = document.getElementById('bookingDetails');
-  bookingDetails.innerHTML = `
-    <div class="train-card">
-      <h2>🎟 Booking Confirmed!</h2>
-      <p><b>Train:</b> ${trainName}</p>
-      <p><b>From:</b> ${from}</p>
-      <p><b>To:</b> ${to}</p>
-      <p><b>Date:</b> ${date}</p>
-      <p><b>Total Fare:</b> ₹${fare}</p>
-      <button onclick="returnBooking('${to}', '${from}')">Book Return Ticket</button>
-    </div>
-  `;
-}
-
-function returnBooking(from, to) {
-  document.getElementById('from').value = from;
-  document.getElementById('to').value = to;
-  document.getElementById('journeyDate').value = "";
-  document.getElementById('trainList').innerHTML = "";
-  document.getElementById('bookingDetails').innerHTML = "";
-  alert("You can now book your return ticket!");
 }
